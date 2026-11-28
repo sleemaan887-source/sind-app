@@ -1,5 +1,5 @@
-name: Build Sind Android APK
-
++---
+ name: Build Sind Android APK
 on:
   workflow_dispatch:
   push:
