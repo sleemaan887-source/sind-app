@@ -35,7 +35,7 @@ jobs:
       - name: Extract project
         run: |
           mkdir -p app-src
-          unzip -q 'سند-محلي-لأندرويد.zip' -d app-src
+          unzip -q 'سند-محمي-لوا.zip' -d app-src
           test -f app-src/package.json
 
       - name: Install dependencies
@@ -69,3 +69,4 @@ jobs:
           path: app-src/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+          
