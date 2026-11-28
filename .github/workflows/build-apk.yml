@@ -21,23 +21,25 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Extract project
-        run: unzip -o "سند-محلي-لأندرويد.zip" -d app
+        run: |
+          unzip -o "سند-محلي-لأندرويد.zip" -d app
+          ls -R app | head -n 100
       - name: Install and Build
-        working-directory: app/src
+        working-directory: app
         run: |
           npm install --no-frozen-lockfile
           pnpm build
       - name: Prepare Android
-        working-directory: app/src
+        working-directory: app
         run: |
           npx cap add android
           npx cap sync android
       - name: Build APK
-        working-directory: app/src/android
+        working-directory: app/android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: sind-apk
-          path: app/src/android/app/build/outputs/apk/debug/app-debug.apk
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
